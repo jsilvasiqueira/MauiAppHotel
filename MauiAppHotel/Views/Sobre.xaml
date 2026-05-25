@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotel.Views.SobrePage"
+             Title="Sobre"
+             BackgroundColor="#FFF8E1">
+
+    <VerticalStackLayout Padding="30" Spacing="20">
+
+        <Image
+            Source="perfil.png"
+            HeightRequest="150"
+            HorizontalOptions="Center"/>
+
+        <Label
+            Text="Sobre o Desenvolvedor"
+            FontSize="28"
+            FontAttributes="Bold"
+            HorizontalOptions="Center"
+            TextColor="#E65100"/>
+
+        <Border
+            BackgroundColor="White"
+            StrokeShape="RoundRectangle 15"
+            Padding="20">
+
+            <VerticalStackLayout Spacing="15">
+
+                <Label
+                    Text="Nome: Juliana Siqueira Silva"
+                    FontSize="20"/>
+
+                <Label
+                    Text="Curso: Desenvolvimento de Sistemas"
+                    FontSize="20"/>
+
+                <Label
+                    Text="Ano de Desenvolvimento: 2026"
+                    FontSize="20"/>
+
+                <Label
+                    Text="Projeto desenvolvido para a Agenda 13 da disciplina DS2."
+                    FontSize="18"/>
+
+            </VerticalStackLayout>
+
+        </Border>
+
+        <Button
+            Text="Voltar"
+            BackgroundColor="#FB8C00"
+            TextColor="White"
+            CornerRadius="10"
+            Clicked="Voltar_Clicked"/>
+
+    </VerticalStackLayout>
+
+    </ContentPage>
