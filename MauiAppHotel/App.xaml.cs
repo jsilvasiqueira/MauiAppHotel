@@ -1,7 +1,37 @@
-﻿namespace MauiAppHotel;
+﻿using MauiAppHotel.Models;
+
+namespace MauiAppHotel;
 
 public partial class App : Application
 {
+    public static List<Quarto> lista_quartos = new List<Quarto>()
+    {
+        new Quarto()
+        {
+            Descricao = "Suíte Super Luxo",
+            ValorDiariaAdulto = 110.0,
+            ValorDiariaCrianca = 55.0
+        },
+        new Quarto()
+        {
+            Descricao = "Suíte Luxo",
+            ValorDiariaAdulto = 80.0,
+            ValorDiariaCrianca = 40.0
+        },
+        new Quarto()
+        {
+            Descricao = "Suíte Single",
+            ValorDiariaAdulto = 50.0,
+            ValorDiariaCrianca = 25.0
+        },
+        new Quarto()
+        {
+            Descricao = "Suíte Crise",
+            ValorDiariaAdulto = 25.0,
+            ValorDiariaCrianca = 12.5
+        }
+    };
+
     public App()
     {
         InitializeComponent();
@@ -9,6 +39,9 @@ public partial class App : Application
 
     protected override Window CreateWindow(IActivationState? activationState)
     {
-        return new Window(new AppShell());
+        var w = new Window(new AppShell());
+        w.Height = 700;
+        w.Width = 350;
+        return w;
     }
 }
