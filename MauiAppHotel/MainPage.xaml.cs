@@ -11,4 +11,8 @@ public partial class MainPage : ContentPage
     {
         await Shell.Current.GoToAsync("//ContratacaoHospedagem");
     }
+    private async void OnEventosClicado(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new Views.CadastroEvento());
+    }
 }

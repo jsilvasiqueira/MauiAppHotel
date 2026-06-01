@@ -9,6 +9,12 @@
                HorizontalOptions="Center"/>
         <Button Text="Ir para Contratação" 
                 Clicked="OnContratarClicked"/>
+        <Button Text="🎉 Cadastrar Evento"
+        BackgroundColor="#1A237E"
+        TextColor="White"
+        CornerRadius="25"
+        Padding="0,12"
+        Clicked="OnEventosClicado"/>
     </VerticalStackLayout>
 
     </ContentPage>

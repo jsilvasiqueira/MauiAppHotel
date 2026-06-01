@@ -12,12 +12,15 @@ public partial class ContratacaoHospedagem : ContentPage
         pck_quarto.ItemsSource = App.lista_quartos;
         pck_quarto.ItemDisplayBinding = new Binding("Descricao");
 
-        // Configurar datas - CORRIGIDO
-        dtpck_checkin.MinimumDate = DateTime.Now;
-        dtpck_checkin.MaximumDate = DateTime.Now.AddMonths(1);  // ✅ AddMonths em vez de new DateTime
+        if (App.lista_quartos.Count > 0)
+            pck_quarto.SelectedIndex = 0;
 
-        dtpck_checkout.MinimumDate = dtpck_checkin.Date?.AddDays(1) ?? DateTime.Now.AddDays(1);
-        dtpck_checkout.MaximumDate = dtpck_checkin.Date?.AddMonths(2) ?? DateTime.Now.AddMonths(2);
+        // Datas
+        dtpck_checkin.MinimumDate = DateTime.Now;
+        dtpck_checkin.MaximumDate = DateTime.Now.AddMonths(1);
+
+        dtpck_checkout.MinimumDate = (dtpck_checkin.Date ?? DateTime.Now).AddDays(1);
+        dtpck_checkout.MaximumDate = (dtpck_checkin.Date ?? DateTime.Now).AddMonths(2);
     }
 
     private void dtpck_checkin_DateSelected(object? sender, DateChangedEventArgs e)
@@ -34,7 +37,7 @@ public partial class ContratacaoHospedagem : ContentPage
             {
                 QntAdultos = Convert.ToInt32(stp_adultos.Value),
                 QntCriancas = Convert.ToInt32(stp_criancas.Value),
-                QuartoSelecionado = (Quarto) pck_quarto.SelectedItem,
+                QuartoSelecionado = (Quarto)pck_quarto.SelectedItem,
                 DataCheckIn = Convert.ToDateTime(dtpck_checkin.Date),
                 DataCheckOut = Convert.ToDateTime(dtpck_checkout.Date)
             };
@@ -48,6 +51,11 @@ public partial class ContratacaoHospedagem : ContentPage
         {
             await DisplayAlertAsync("Ops", ex.Message, "OK");
         }
+    }
+
+    private async void OnEventoClicked(object? sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("cadastroevento");
     }
 
     private async void OnSobreClicked(object? sender, EventArgs e)

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotel.Views.CadastroEvento"
+             BackgroundColor="#F5F0FF">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <!-- Cabeçalho -->
+            <Border BackgroundColor="#6A0DAD"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="20,18">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="🎉 Cadastro de Evento"
+                           FontSize="22" FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalTextAlignment="Center"/>
+                    <Label Text="Preencha os dados do seu evento"
+                           FontSize="13" TextColor="#E0B4FE"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Nome do Evento -->
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Nome do Evento *"
+                       FontAttributes="Bold" FontSize="14"
+                       TextColor="#6A0DAD"/>
+                <Border StrokeShape="RoundRectangle 10"
+                        Stroke="#9B30FF" Padding="4,0"
+                        BackgroundColor="White">
+                    <Entry x:Name="entNome"
+                           Placeholder="Ex: Conferência de Tecnologia"
+                           Text="{Binding NomeEvento}"
+                           FontSize="14"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Datas lado a lado -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+
+                <VerticalStackLayout Grid.Column="0" Spacing="6">
+                    <Label Text="Data de Início *"
+                           FontAttributes="Bold" FontSize="14"
+                           TextColor="#6A0DAD"/>
+                    <Border StrokeShape="RoundRectangle 10"
+                            Stroke="#9B30FF" Padding="4,0"
+                            BackgroundColor="White">
+                        <DatePicker x:Name="dpInicio"
+                                    Date="{Binding DataInicio}"
+                                    FontSize="13"
+                                    MinimumDate="01/01/2020"/>
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1" Spacing="6">
+                    <Label Text="Data de Término *"
+                           FontAttributes="Bold" FontSize="14"
+                           TextColor="#6A0DAD"/>
+                    <Border StrokeShape="RoundRectangle 10"
+                            Stroke="#9B30FF" Padding="4,0"
+                            BackgroundColor="White">
+                        <DatePicker x:Name="dpTermino"
+                                    Date="{Binding DataTermino}"
+                                    FontSize="13"
+                                    MinimumDate="01/01/2020"/>
+                    </Border>
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Nº de Participantes -->
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Número de Participantes *"
+                       FontAttributes="Bold" FontSize="14"
+                       TextColor="#6A0DAD"/>
+                <Border StrokeShape="RoundRectangle 10"
+                        Stroke="#9B30FF" Padding="4,0"
+                        BackgroundColor="White">
+                    <Entry x:Name="entParticipantes"
+                           Placeholder="Ex: 50"
+                           Text="{Binding NumParticipantes}"
+                           Keyboard="Numeric"
+                           FontSize="14"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Local -->
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Local do Evento *"
+                       FontAttributes="Bold" FontSize="14"
+                       TextColor="#6A0DAD"/>
+                <Border StrokeShape="RoundRectangle 10"
+                        Stroke="#9B30FF" Padding="4,0"
+                        BackgroundColor="White">
+                    <Entry x:Name="entLocal"
+                           Placeholder="Ex: Salão Nobre - Hotel Central"
+                           Text="{Binding Local}"
+                           FontSize="14"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Custo por Participante -->
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Custo por Participante (R$) *"
+                       FontAttributes="Bold" FontSize="14"
+                       TextColor="#6A0DAD"/>
+                <Border StrokeShape="RoundRectangle 10"
+                        Stroke="#9B30FF" Padding="4,0"
+                        BackgroundColor="White">
+                    <Entry x:Name="entCusto"
+                           Placeholder="Ex: 150,00"
+                           Text="{Binding CustoPorParticipante}"
+                           Keyboard="Numeric"
+                           FontSize="14"/>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Botão Cadastrar -->
+            <Button Text="✅  Cadastrar Evento"
+                    BackgroundColor="#6A0DAD"
+                    TextColor="White"
+                    FontSize="16" FontAttributes="Bold"
+                    CornerRadius="25"
+                    Padding="0,14"
+                    Margin="0,8,0,0"
+                    Clicked="OnCadastrarClicado"/>
+
+            <!-- Botão Limpar -->
+            <Button Text="🔄  Limpar Campos"
+                    BackgroundColor="Transparent"
+                    TextColor="#6A0DAD"
+                    BorderColor="#6A0DAD"
+                    BorderWidth="2"
+                    FontSize="14"
+                    CornerRadius="25"
+                    Padding="0,12"
+                    Clicked="OnLimparClicado"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
